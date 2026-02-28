@@ -4,9 +4,7 @@ import com.erickraposo.jwt_login.domain.token.refreshToken.RefreshToken;
 import com.erickraposo.jwt_login.domain.token.refreshToken.RefreshTokenRequestDTO;
 import com.erickraposo.jwt_login.domain.token.refreshToken.RefreshTokenResponseDTO;
 import com.erickraposo.jwt_login.domain.user.User;
-import com.erickraposo.jwt_login.dto.*;
-import com.erickraposo.jwt_login.exceptions.ExistingEmailException;
-import com.erickraposo.jwt_login.exceptions.TokenRefreshException;
+import com.erickraposo.jwt_login.dto.auth.*;
 import com.erickraposo.jwt_login.infra.security.JwtService;
 import com.erickraposo.jwt_login.services.AuthenticationService;
 import com.erickraposo.jwt_login.services.PasswordResetTokenService;
@@ -14,11 +12,8 @@ import com.erickraposo.jwt_login.services.RefreshTokenService;
 import com.erickraposo.jwt_login.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/auth")

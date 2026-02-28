@@ -1,8 +1,8 @@
 package com.erickraposo.jwt_login.services;
 
 import com.erickraposo.jwt_login.domain.user.User;
-import com.erickraposo.jwt_login.dto.ChangePasswordRequestDTO;
-import com.erickraposo.jwt_login.dto.UserDetailsResponseDTO;
+import com.erickraposo.jwt_login.dto.auth.ChangePasswordRequestDTO;
+import com.erickraposo.jwt_login.dto.auth.UserDetailsResponseDTO;
 import com.erickraposo.jwt_login.exceptions.ChangePasswordException;
 import com.erickraposo.jwt_login.exceptions.UserNotFoundException;
 import com.erickraposo.jwt_login.repositories.UserRepository;

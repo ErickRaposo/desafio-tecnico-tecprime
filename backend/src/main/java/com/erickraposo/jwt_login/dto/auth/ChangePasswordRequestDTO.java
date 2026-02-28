@@ -1,4 +1,4 @@
-package com.erickraposo.jwt_login.dto;
+package com.erickraposo.jwt_login.dto.auth;
 
 import jakarta.validation.constraints.NotBlank;
 

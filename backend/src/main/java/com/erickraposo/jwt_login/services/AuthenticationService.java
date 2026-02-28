@@ -1,13 +1,11 @@
 package com.erickraposo.jwt_login.services;
 
 import com.erickraposo.jwt_login.domain.user.User;
-import com.erickraposo.jwt_login.dto.LoginRequestDTO;
-import com.erickraposo.jwt_login.dto.RegisterRequestDTO;
+import com.erickraposo.jwt_login.dto.auth.LoginRequestDTO;
+import com.erickraposo.jwt_login.dto.auth.RegisterRequestDTO;
 import com.erickraposo.jwt_login.exceptions.ExistingEmailException;
 import com.erickraposo.jwt_login.exceptions.UserNotFoundException;
-import com.erickraposo.jwt_login.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;

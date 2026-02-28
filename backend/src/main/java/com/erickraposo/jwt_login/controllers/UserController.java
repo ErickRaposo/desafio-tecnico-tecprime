@@ -1,11 +1,10 @@
 package com.erickraposo.jwt_login.controllers;
 
-import com.erickraposo.jwt_login.dto.ChangePasswordRequestDTO;
-import com.erickraposo.jwt_login.dto.UserDetailsResponseDTO;
+import com.erickraposo.jwt_login.dto.auth.ChangePasswordRequestDTO;
+import com.erickraposo.jwt_login.dto.auth.UserDetailsResponseDTO;
 import com.erickraposo.jwt_login.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

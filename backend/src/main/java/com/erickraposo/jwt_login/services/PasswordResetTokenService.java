@@ -2,8 +2,8 @@ package com.erickraposo.jwt_login.services;
 
 import com.erickraposo.jwt_login.domain.token.passwordResetToken.PasswordResetToken;
 import com.erickraposo.jwt_login.domain.user.User;
-import com.erickraposo.jwt_login.dto.ResetPasswordDTO;
-import com.erickraposo.jwt_login.dto.ValidatePasswordResetTokenDTO;
+import com.erickraposo.jwt_login.dto.auth.ResetPasswordDTO;
+import com.erickraposo.jwt_login.dto.auth.ValidatePasswordResetTokenDTO;
 import com.erickraposo.jwt_login.exceptions.ChangePasswordException;
 import com.erickraposo.jwt_login.exceptions.UserNotFoundException;
 import com.erickraposo.jwt_login.repositories.PasswordResetTokenRepository;
