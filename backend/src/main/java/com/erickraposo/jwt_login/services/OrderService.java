@@ -4,6 +4,7 @@ import com.erickraposo.jwt_login.domain.order.Order;
 import com.erickraposo.jwt_login.domain.order.OrderItem;
 import com.erickraposo.jwt_login.domain.user.User;
 import com.erickraposo.jwt_login.dto.external.ExternalProductDTO;
+import com.erickraposo.jwt_login.dto.order.CreateOrderResponseDTO;
 import com.erickraposo.jwt_login.dto.order.OrderItemsRequestDTO;
 import com.erickraposo.jwt_login.dto.order.OrderRequestDTO;
 import com.erickraposo.jwt_login.repositories.OrderRepository;
@@ -23,7 +24,7 @@ public class OrderService {
     private final ProductService productService;
     private final OrderItemsService orderItemsService;
 
-    public Order createOrder(OrderRequestDTO data, Principal connectedUser) {
+    public CreateOrderResponseDTO createOrder(OrderRequestDTO data, Principal connectedUser) {
         User user = userService.getAuthenticatedUser(connectedUser);
 
         Order order = new Order(data, user);
@@ -56,6 +57,6 @@ public class OrderService {
 
         order.setTotalAmount(total);
 
-        return repository.save(order);
+        return new CreateOrderResponseDTO(order.getId());
     }
 }

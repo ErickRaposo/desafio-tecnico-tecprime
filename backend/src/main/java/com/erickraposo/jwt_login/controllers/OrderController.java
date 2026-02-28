@@ -1,6 +1,7 @@
 package com.erickraposo.jwt_login.controllers;
 
 import com.erickraposo.jwt_login.domain.order.Order;
+import com.erickraposo.jwt_login.dto.order.CreateOrderResponseDTO;
 import com.erickraposo.jwt_login.dto.order.OrderRequestDTO;
 import com.erickraposo.jwt_login.services.OrderService;
 import jakarta.validation.Valid;
@@ -20,9 +21,9 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping()
-    public ResponseEntity<Order> registerOrder(@RequestBody @Valid OrderRequestDTO data, Principal connectedUser) {
-        Order newOrder = orderService.createOrder(data, connectedUser);
+    public ResponseEntity<CreateOrderResponseDTO> registerOrder(@RequestBody @Valid OrderRequestDTO data, Principal connectedUser) {
+        CreateOrderResponseDTO response = orderService.createOrder(data, connectedUser);
 
-        return ResponseEntity.ok(newOrder);
+        return ResponseEntity.ok(response);
     }
 }
