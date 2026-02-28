@@ -51,6 +51,8 @@ public class OrderService {
             BigDecimal subtotal = price.multiply(quantity);
 
             total = total.add(subtotal);
+
+            order.getOrderItems().add(orderItem);
         }
 
         orderItemsService.saveAllOrderItems(orderItems);
