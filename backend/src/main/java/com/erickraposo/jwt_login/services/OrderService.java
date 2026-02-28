@@ -4,11 +4,11 @@ import com.erickraposo.jwt_login.domain.order.Order;
 import com.erickraposo.jwt_login.domain.order.OrderItem;
 import com.erickraposo.jwt_login.domain.user.User;
 import com.erickraposo.jwt_login.dto.external.ExternalProductDTO;
-import com.erickraposo.jwt_login.dto.order.CreateOrderResponseDTO;
-import com.erickraposo.jwt_login.dto.order.OrderItemsRequestDTO;
-import com.erickraposo.jwt_login.dto.order.OrderRequestDTO;
+import com.erickraposo.jwt_login.dto.order.*;
+import com.erickraposo.jwt_login.exceptions.NotFoundException;
 import com.erickraposo.jwt_login.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
+import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -58,5 +58,32 @@ public class OrderService {
         order.setTotalAmount(total);
 
         return new CreateOrderResponseDTO(order.getId());
+    }
+
+    public OrderResponseDTO getOrderById(Integer orderId, Principal connectedUser) {
+        User user = userService.getAuthenticatedUser(connectedUser);
+
+        Order order = repository.findByIdAndUserId(orderId, user.getId()).orElseThrow(() -> new NotFoundException("Order not found"));;
+
+        return toResponseDto(order);
+    }
+
+    private OrderResponseDTO toResponseDto(Order order) {
+        return new OrderResponseDTO(
+                order.getCustomerName(),
+                order.getCustomerEmail(),
+                order.getCustomerAddress(),
+                order.getPaymentMethod(),
+                order.getTotalAmount(),
+                order.getOrderItems()
+                        .stream()
+                        .map(orderItem -> (new OrderItemResponseDTO(
+                                orderItem.getId(),
+                                orderItem.getQuantity(),
+                                orderItem.getUnitPrice(),
+                                orderItem.getProductId()
+                        ))
+                ).toList()
+        );
     }
 }
