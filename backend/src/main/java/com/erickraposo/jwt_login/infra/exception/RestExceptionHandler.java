@@ -7,6 +7,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -98,6 +99,32 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<RestErrorMessage> handleIllegalArgumentException(IllegalArgumentException e) {
         RestErrorMessage response = new RestErrorMessage(HttpStatus.BAD_REQUEST, e.getMessage() != null ? e.getMessage() : "Invalid argument");
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(
+            HttpMessageNotReadableException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
+
+        String message = "Invalid request body";
+
+        if (ex.getCause() instanceof com.fasterxml.jackson.databind.exc.InvalidFormatException invalidFormatException) {
+
+            Class<?> targetType = invalidFormatException.getTargetType();
+
+            if (targetType.isEnum()) {
+                String invalidValue = invalidFormatException.getValue().toString();
+                String enumName = targetType.getSimpleName();
+
+                message = "Invalid value '" + invalidValue + "' for enum " + enumName;
+            }
+        }
+
+        return ResponseEntity
+                .badRequest()
+                .body(new RestErrorMessage(HttpStatus.BAD_REQUEST, message));
     }
 
     @Override
