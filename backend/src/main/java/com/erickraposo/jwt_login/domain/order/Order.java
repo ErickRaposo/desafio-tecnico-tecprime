@@ -1,6 +1,7 @@
 package com.erickraposo.jwt_login.domain.order;
 
 import com.erickraposo.jwt_login.domain.user.User;
+import com.erickraposo.jwt_login.dto.order.OrderRequestDTO;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -58,5 +59,13 @@ public class Order {
     @PreUpdate
     public void preUpdate() {
         this.updatedAt = LocalDateTime.now();
+    }
+
+    public Order(OrderRequestDTO data, User user) {
+        customerName = data.name();
+        customerEmail = data.email();
+        customerAddress = data.address();
+        paymentMethod = data.paymentMethod();
+        this.user = user;
     }
 }

@@ -29,4 +29,11 @@ public class ProductService {
                         product.image()
                 )).toList();
     }
+
+    public ExternalProductDTO getProductById(Integer productId) {
+        return externalProductProvider.getProducts().stream()
+                .filter(product -> product.id().equals(productId))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Product not found"));
+    }
 }
