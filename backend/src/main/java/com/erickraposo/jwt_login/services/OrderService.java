@@ -10,6 +10,7 @@ import com.erickraposo.jwt_login.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.security.Principal;
@@ -24,6 +25,7 @@ public class OrderService {
     private final ProductService productService;
     private final OrderItemsService orderItemsService;
 
+    @Transactional
     public CreateOrderResponseDTO createOrder(OrderRequestDTO data, Principal connectedUser) {
         User user = userService.getAuthenticatedUser(connectedUser);
 
