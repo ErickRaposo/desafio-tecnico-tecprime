@@ -50,7 +50,10 @@ export function Header() {
                             </Badge>
                         )}
                     </div>
-                    <Button className="bg-sky-600 hover:bg-sky-700">
+                    <Button 
+                        onClick={() => navigate('/checkout')}
+                        className="bg-sky-600 hover:bg-sky-700"
+                    >
                         Ir para Checkout
                     </Button>
                 </div>
