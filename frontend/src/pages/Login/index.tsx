@@ -89,14 +89,15 @@ export function Login() {
                         <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
                             <Input
-                                type="email"
+                                type="text"
                                 id="email"
                                 name="email"
                                 value={formData.email}
                                 onChange={(e) => handleChange('email', e.target.value)}
-                                required
+                                className={`${errors.email ? 'border-red-500' : ''}`}
                                 placeholder="seu@email.com"
                             />
+                            {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                         </div>
 
                         <div className="space-y-2">
@@ -107,9 +108,10 @@ export function Login() {
                                 name="password"
                                 value={formData.password}
                                 onChange={(e) => handleChange('password', e.target.value)}
-                                required
+                                className={`${errors.password ? 'border-red-500' : ''}`}
                                 placeholder="••••••••"
                             />
+                            {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password}</p>}
                         </div>
                     </CardContent>
 
