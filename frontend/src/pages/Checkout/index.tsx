@@ -38,7 +38,7 @@ export function Checkout() {
         const newErrors: Record<string, string> = {}
 
         if (!formData.name.trim()) {
-            newErrors.email = 'O nome é obrigatório'
+            newErrors.name = 'O nome é obrigatório'
         }
 
         if (!formData.email.trim()) {
@@ -48,11 +48,11 @@ export function Checkout() {
         }
 
         if (!formData.address.trim()) {
-            newErrors.email = 'O endereço é obrigatório'
+            newErrors.address = 'O endereço é obrigatório'
         }
 
-        if (!formData.name.trim()) {
-            newErrors.email = 'A forma de pagamento é obrigatória'
+        if (!formData.paymentMethod.trim()) {
+            newErrors.paymentMethod = 'A forma de pagamento é obrigatória'
         }
 
         setErrors(newErrors)
@@ -180,9 +180,10 @@ export function Checkout() {
                                             name="nome"
                                             value={formData.name}
                                             onChange={(e) => handleChange('name', e.target.value)}
-                                            required
+                                            className={`${errors.name ? 'border-red-500' : ''}`}
                                             placeholder="Digite seu nome"
                                         />
+                                        {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
                                     </div>
 
                                     <div className="space-y-2">
@@ -193,9 +194,10 @@ export function Checkout() {
                                             name="email"
                                             value={formData.email}
                                             onChange={(e) => handleChange('email', e.target.value)}
-                                            required
+                                            className={`${errors.email ? 'border-red-500' : ''}`}
                                             placeholder="seu@email.com"
                                         />
+                                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                                     </div>
 
                                     <div className="space-y-2">
@@ -205,10 +207,11 @@ export function Checkout() {
                                             name="endereco"
                                             value={formData.address}
                                             onChange={(e) => handleChange('address', e.target.value)}
-                                            required
+                                            className={`${errors.address ? 'border-red-500' : ''}`}
                                             rows={3}
                                             placeholder="Rua, número, complemento"
                                         />
+                                        {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
                                     </div>
 
                                     <div className="space-y-2">
@@ -217,7 +220,10 @@ export function Checkout() {
                                             value={formData.paymentMethod}
                                             onValueChange={(value) => handleChange('paymentMethod', value)}
                                         >
-                                            <SelectTrigger id="formaPagamento">
+                                            <SelectTrigger
+                                                className={`${errors.paymentMethod ? 'border-red-500' : ''}`}
+                                                id="formaPagamento"
+                                            >
                                                 <SelectValue placeholder="Selecione" />
                                             </SelectTrigger>
                                             <SelectContent>
@@ -226,6 +232,7 @@ export function Checkout() {
                                                 <SelectItem value="BOLETO">Boleto</SelectItem>
                                             </SelectContent>
                                         </Select>
+                                        {errors.paymentMethod && <p className="text-red-500 text-sm mt-1">{errors.paymentMethod}</p>}
                                     </div>
                                 </CardContent>
 
