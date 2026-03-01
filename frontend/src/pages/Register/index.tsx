@@ -168,7 +168,7 @@ export function Register() {
                         <Button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full"
+                            className="w-full bg-sky-700 hover:bg-sky-900"
                             size="lg"
                         >
                             {isLoading ? 'Criando conta...' : 'Criar conta'}

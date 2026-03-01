@@ -42,7 +42,7 @@ export function Home() {
                             <CardFooter className="p-4 pt-0">
                                 <Button
                                     onClick={() => handleAddToCart(product)}
-                                    className="w-full bg-sky-700"
+                                    className="w-full bg-sky-700 hover:bg-sky-900"
                                 >
                                     Adicionar ao Carrinho
                                 </Button>

@@ -118,7 +118,7 @@ export function Login() {
                     <CardFooter className="flex flex-col gap-4 mt-4">
                         <Button
                             type="submit"
-                            className="w-full"
+                            className="w-full bg-sky-700 hover:bg-sky-900"
                             disabled={isLoading}
                             size="lg"
                         >
