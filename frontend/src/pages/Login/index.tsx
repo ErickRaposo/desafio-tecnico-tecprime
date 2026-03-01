@@ -2,10 +2,80 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
+import type { LoginData } from "@/interfaces/auth";
+import axios from "axios";
+import { useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 export function Login() {
+    const auth = useAuth()
+
+    const location = useLocation()
+    const from = location.state?.from?.pathname || "/";
+
     const navigate = useNavigate()
+    const [errors, setErrors] = useState<Record<string, string>>({})
+    const [isLoading, setIsLoading] = useState(false)
+
+    const [formData, setFormData] = useState<LoginData>({
+        email: '',
+        password: '',
+    })
+
+    function validate() {
+        const newErrors: Record<string, string> = {}
+
+        if (!formData.email.trim()) {
+            newErrors.email = 'Email é obrigatório'
+        }
+
+        if (!formData.password) {
+            newErrors.password = 'Senha é obrigatória'
+        }
+
+        setErrors(newErrors)
+        return Object.keys(newErrors).length === 0
+    }
+
+    function handleChange(field: string, value: string) {
+        setFormData(prev => ({ ...prev, [field]: value }))
+        if (errors[field]) {
+            setErrors(prev => {
+                const newErrors = { ...prev };
+                delete newErrors[field];
+                return newErrors;
+            });
+        }
+    }
+
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+        event?.preventDefault()
+
+        if (!validate()) return
+
+        setIsLoading(true)
+
+        try {
+            await auth?.handleLogin(formData)
+            toast.success("Login realizado com sucesso!")
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                if (error.response?.status == 401) {
+                    toast.error("Credenciais inválidas!")
+                } else {
+                    toast.error("Ops! Algo deu errado")
+                }
+            }
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+    if (auth?.authenticated) {
+        return <Navigate to={from} replace />
+    }
 
     return (
         <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
@@ -14,7 +84,7 @@ export function Login() {
                     <CardTitle className="text-2xl">Login</CardTitle>
                 </CardHeader>
 
-                <form>
+                <form onSubmit={handleSubmit}>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
@@ -22,6 +92,8 @@ export function Login() {
                                 type="email"
                                 id="email"
                                 name="email"
+                                value={formData.email}
+                                onChange={(e) => handleChange('email', e.target.value)}
                                 required
                                 placeholder="seu@email.com"
                             />
@@ -33,6 +105,8 @@ export function Login() {
                                 type="password"
                                 id="password"
                                 name="password"
+                                value={formData.password}
+                                onChange={(e) => handleChange('password', e.target.value)}
                                 required
                                 placeholder="••••••••"
                             />
@@ -43,9 +117,10 @@ export function Login() {
                         <Button
                             type="submit"
                             className="w-full"
+                            disabled={isLoading}
                             size="lg"
                         >
-                            Entrar
+                            {isLoading ? "Entrando..." : "Entrar"}
                         </Button>
 
                         <p className="text-sm text-center text-gray-600">
