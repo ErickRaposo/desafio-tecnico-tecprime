@@ -1,16 +1,47 @@
 import { useCart } from "@/context/CartContext";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
-import { ShoppingCart } from "lucide-react"
+import { LogOut, ShoppingCart, User } from "lucide-react"
+import { useAuth } from "@/context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export function Header() {
     const { getTotalItems } = useCart()
+    const { authenticated, handleLogout } = useAuth()
+
+    const navigate = useNavigate()
 
     return (
         <header className="bg-white border-b sticky top-0 z-10">
             <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
                 <h1 className="text-2xl">Loja Online</h1>
+
                 <div className="flex items-center gap-4">
+                    {authenticated ? (
+                        <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2 text-sm">
+                                <User className="size-4" />
+                                <span className="hidden sm:inline">{"User"}</span>
+                            </div>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={handleLogout}
+                                className="gap-2"
+                            >
+                                <LogOut className="size-4" />
+                                <span className="hidden sm:inline">Sair</span>
+                            </Button>
+                        </div>
+                    ) : (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => navigate('/login')}
+                        >
+                            Entrar
+                        </Button>
+                    )}
                     <div className="flex items-center gap-2 relative">
                         <ShoppingCart className="size-6" />
                         {getTotalItems() > 0 && (
