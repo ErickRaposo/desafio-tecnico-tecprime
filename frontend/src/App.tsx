@@ -1,12 +1,19 @@
 import { Header } from "./components/Header"
 import { Button } from "./components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./components/ui/card"
+import { useCart } from "./context/CartContext"
 import { useProductsData } from "./hooks/useProductsData"
+import type { ProductData } from "./interfaces/product"
 
 function App() {
   const { data } = useProductsData()
+  const { addToCart } = useCart()
 
   const products = data || []
+
+  function handleAddToCart(product: ProductData) {
+    addToCart(product)
+  }
 
   return (
     <div>
@@ -33,6 +40,7 @@ function App() {
               </CardContent>
               <CardFooter className="p-4 pt-0">
                 <Button
+                  onClick={() => handleAddToCart(product)}
                   className="w-full bg-sky-700"
                 >
                   Adicionar ao Carrinho
