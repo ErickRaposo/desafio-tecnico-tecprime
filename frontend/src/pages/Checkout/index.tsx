@@ -10,14 +10,15 @@ import type { RegisterOrderData } from "@/interfaces/order";
 import { ArrowLeft, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 export function Checkout() {
-    const { cart, removeFromCart, getTotalPrice } = useCart()
+    const { cart, removeFromCart, clearCart, getTotalPrice } = useCart()
 
     const [errors, setErrors] = useState<Record<string, string>>({})
     const [isLoading, setIsLoading] = useState(false)
 
-    const mutate = useRegisterOrder()
+    const { mutate } = useRegisterOrder()
 
     const navigate = useNavigate()
 
@@ -76,10 +77,25 @@ export function Checkout() {
 
         setIsLoading(true)
 
-        mutate.mutate({...formData, orderItems: cart.map(item => ({
-            quantity: item.quantity,
-            productId: item.id
-        }))})
+        mutate(
+            {
+                ...formData,
+                orderItems: cart.map(item => ({
+                    quantity: item.quantity,
+                    productId: item.id
+                }))
+            },
+            {
+                onSuccess: (data) => {
+                    toast.success(`Pedido ${data.orderId} realizado com sucesso!`)
+                    clearCart()
+                    navigate("/")
+                },
+                onError: () => {
+                    toast.error('Ocorreu um erro ao processar o pedido.')
+                }
+            }
+        )
     }
 
     return (

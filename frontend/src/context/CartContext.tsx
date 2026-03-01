@@ -12,6 +12,7 @@ type CartContextType = {
     cart: CartItem[]
     addToCart: (product: Omit<CartItem, "quantity">) => void
     removeFromCart: (id: number) => void
+    clearCart: () => void
     getTotalItems: () => number
     getTotalPrice: () => number
 }
@@ -43,6 +44,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setCart(prev => prev.filter(item => item.id !== id));
     }
 
+    function clearCart() {
+        setCart([])
+    }
+
     function getTotalItems() {
         return cart.reduce((total, item) => total + item.quantity, 0)
     }
@@ -52,7 +57,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <CartContext.Provider value={{ cart, addToCart, removeFromCart, getTotalItems, getTotalPrice }}>
+        <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, getTotalItems, getTotalPrice }}>
             {children}
         </CartContext.Provider>
     )

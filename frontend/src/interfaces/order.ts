@@ -10,3 +10,6 @@ export interface RegisterOrderItemsData {
     quantity: number
     productId: number
 }
+export interface RegisterOrderResponse {
+    orderId: number
+}
