@@ -1,10 +1,12 @@
 import { Home } from "@/pages/Home";
+import { Login } from "@/pages/Login";
 import { createBrowserRouter, createRoutesFromElements, Route } from "react-router-dom";
 
 export const routes = createBrowserRouter(
     createRoutesFromElements(
         <>
             <Route path="/" element={<Home />}/>
+            <Route path="/login" element={<Login />}/>
         </>
     )
 )
