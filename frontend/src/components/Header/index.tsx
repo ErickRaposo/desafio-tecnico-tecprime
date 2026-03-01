@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 export function Header() {
     const { getTotalItems } = useCart()
-    const { authenticated, handleLogout } = useAuth()
+    const { user, authenticated, handleLogout } = useAuth()
 
     const navigate = useNavigate()
 
@@ -21,7 +21,7 @@ export function Header() {
                         <div className="flex items-center gap-3">
                             <div className="flex items-center gap-2 text-sm">
                                 <User className="size-4" />
-                                <span className="hidden sm:inline">{"User"}</span>
+                                <span className="hidden sm:inline">{user?.name}</span>
                             </div>
                             <Button
                                 variant="ghost"
